@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=fd344005-d80f-40af-bc0c-b81a75faa6de
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李雯俐 Ines · 个人主页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=DM+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:     #0D0D1A;
+      --fg:     #FFFFFF;
+      --muted:  #2D1B4E;
+      --accent: #FF3AF2;
+      --cyan:   #00F5D4;
+      --yellow: #FFE600;
+      --orange: #FF6B35;
+      --purple: #7B2FFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+      font-size: 18px;
+      line-height: 1.625;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,58,242,0.55) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(255,230,0,0.045) 12px, rgba(255,230,0,0.045) 24px);
+      background-size: 28px 28px, auto;
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(255,58,242,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(0,245,212,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(123,47,255,0.08) 0%, transparent 60%);
+    }
+
+    @keyframes float        { 0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(5deg)} }
+    @keyframes float-reverse{ 0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(20px) rotate(-5deg)} }
+    @keyframes wiggle       { 0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)} }
+    @keyframes spin-slow    { from{transform:rotate(0deg)}to{transform:rotate(360deg)} }
+    @keyframes gradient-shift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+    @keyframes pulse-glow   { 0%,100%{box-shadow:0 0 20px rgba(255,58,242,.5),8px 8px 0 var(--yellow),16px 16px 0 var(--cyan)}50%{box-shadow:0 0 55px rgba(255,58,242,.9),0 0 80px rgba(0,245,212,.5),8px 8px 0 var(--yellow),16px 16px 0 var(--cyan)} }
+    @keyframes bounce-subtle{ 0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)} }
+    @keyframes marquee      { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.15s!important; }
+    }
+
+    /* ── Utilities ─────────────────────────────── */
+    .grad-text {
+      background: linear-gradient(90deg,var(--accent),var(--cyan),var(--yellow),var(--orange),var(--accent));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-shift 4s ease infinite;
+    }
+    .section-wrap  { position:relative; z-index:10; padding:96px 0; overflow:hidden; }
+    .container     { max-width:1280px; margin:0 auto; padding:0 32px; }
+    .section-tag   {
+      display:inline-block; font-family:'Outfit',sans-serif; font-size:13px;
+      font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+      padding:6px 18px; border-radius:9999px; border:2px solid var(--yellow);
+      color:var(--yellow); margin-bottom:20px;
+    }
+    .section-title {
+      font-family:'Outfit',sans-serif; font-weight:900;
+      font-size:clamp(42px,6vw,64px); line-height:1.05;
+      text-transform:uppercase;
+      text-shadow:2px 2px 0 var(--purple),4px 4px 0 var(--accent),6px 6px 0 var(--cyan);
+      margin-bottom:56px;
+    }
+    .deco { position:absolute; pointer-events:none; z-index:4; animation:float 6s ease-in-out infinite; user-select:none; }
+    .deco.rev { animation:float-reverse 5s ease-in-out infinite; }
+    .deco.wig { animation:wiggle 1.5s ease-in-out infinite; }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:50;
+      padding:14px 32px; display:flex; align-items:center; justify-content:space-between;
+      background:rgba(13,13,26,.88); backdrop-filter:blur(16px);
+      border-bottom:4px solid var(--accent);
+    }
+    .nav-logo { font-family:'Outfit',sans-serif; font-weight:900; font-size:21px; text-transform:uppercase; letter-spacing:.08em; text-shadow:1px 1px 0 var(--purple),2px 2px 0 var(--accent); }
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { color:var(--fg); text-decoration:none; font-weight:700; font-size:14px; letter-spacing:.1em; text-transform:uppercase; transition:color .2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--cyan)); transform:scaleX(0); transition:transform .3s ease; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-links a:hover::after { transform:scaleX(1); }
+    .nav-cta {
+      background:linear-gradient(90deg,var(--accent),var(--purple),var(--cyan));
+      background-size:200%; border:3px solid var(--yellow); border-radius:9999px;
+      padding:10px 22px; font-weight:900; font-size:13px; letter-spacing:.12em;
+      text-transform:uppercase; color:#fff; text-decoration:none;
+      transition:all .3s; animation:gradient-shift 3s ease infinite;
+    }
+    .nav-cta:hover { transform:scale(1.07); box-shadow:0 0 20px rgba(255,58,242,.6); }
+
+    /* ── HERO ───────────────────────────────────── */
+    #hero { min-height:100vh; display:flex; align-items:center; padding-top:80px; position:relative; z-index:10; overflow:hidden; }
+    .hero-bg-text {
+      position:absolute; font-family:'Outfit',sans-serif; font-weight:900;
+      font-size:clamp(120px,20vw,260px); color:rgba(255,58,242,.06);
+      letter-spacing:-.05em; top:50%; left:50%; transform:translate(-50%,-50%);
+      pointer-events:none; white-space:nowrap; z-index:0; text-transform:uppercase;
+    }
+    .hero-inner { position:relative; z-index:5; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; width:100%; }
+    .hero-eyebrow { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--cyan); margin-bottom:16px; border:2px dashed var(--cyan); padding:4px 16px; border-radius:9999px; }
+    .hero-name { font-family:'Outfit',sans-serif; font-weight:900; font-size:clamp(54px,8vw,96px); line-height:.95; text-transform:uppercase; text-shadow:4px 4px 0 var(--purple),8px 8px 0 var(--accent),12px 12px 0 var(--cyan); margin-bottom:20px; }
+    .hero-title { font-family:'Outfit',sans-serif; font-weight:700; font-size:clamp(16px,2vw,22px); color:var(--yellow); letter-spacing:.06em; margin-bottom:20px; }
+    .hero-slogan { font-size:clamp(14px,1.8vw,18px); font-weight:500; color:rgba(255,255,255,.7); font-style:italic; margin-bottom:12px; }
+    .hero-slogan2 { font-size:clamp(15px,2vw,20px); font-weight:700; color:var(--accent); margin-bottom:36px; }
+    .hero-roles { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px; }
+    .hero-role-tag { padding:6px 18px; border-radius:9999px; font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; }
+    .hero-desc { font-size:17px; line-height:1.8; color:rgba(255,255,255,.82); margin-bottom:38px; max-width:520px; }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+    .btn-primary {
+      background:linear-gradient(135deg,var(--accent),var(--purple),var(--cyan));
+      background-size:200%; border:4px solid var(--yellow); border-radius:9999px;
+      padding:15px 38px; font-family:'Outfit',sans-serif; font-weight:900; font-size:15px;
+      letter-spacing:.15em; text-transform:uppercase; color:#fff; cursor:pointer;
+      text-decoration:none; display:inline-block;
+      transition:all .3s cubic-bezier(.68,-.55,.265,1.55);
+      animation:pulse-glow 2.5s ease-in-out infinite;
+    }
+    .btn-primary:hover { transform:scale(1.1) rotate(1deg); }
+    .btn-outline {
+      background:transparent; border:4px dashed var(--cyan); border-radius:9999px;
+      padding:15px 38px; font-family:'Outfit',sans-serif; font-weight:900; font-size:15px;
+      letter-spacing:.15em; text-transform:uppercase; color:var(--cyan); cursor:pointer;
+      text-decoration:none; display:inline-block; transition:all .3s;
+      box-shadow:8px 8px 0 var(--accent),16px 16px 0 var(--yellow);
+    }
+    .btn-outline:hover { background:var(--cyan); color:var(--bg); transform:translate(-4px,-4px); box-shadow:12px 12px 0 var(--accent),20px 20px 0 var(--yellow); }
+
+    /* Hero card */
+    .hero-right { position:relative; display:flex; align-items:center; justify-content:center; }
+    .hero-card {
+      background:rgba(45,27,78,.82); border:4px solid var(--accent); border-radius:32px;
+      padding:36px; position:relative; transform:rotate(2deg);
+      box-shadow:8px 8px 0 var(--yellow),16px 16px 0 var(--cyan),0 0 40px rgba(255,58,242,.4);
+      width:100%; max-width:400px;
+    }
+    .hero-card::before { content:''; position:absolute; inset:0; border-radius:28px; background-image:radial-gradient(circle,rgba(0,245,212,.12) 1px,transparent 1px); background-size:18px 18px; pointer-events:none; }
+    .hero-avatar-wrap { position:relative; width:130px; height:130px; margin:0 auto 18px; }
+    .hero-avatar {
+      width:130px; height:130px; border-radius:50%; border:5px solid var(--yellow);
+      object-fit:cover; display:block;
+      box-shadow:0 0 30px rgba(255,58,242,.6),0 0 60px rgba(123,47,255,.4);
+      animation:bounce-subtle 3s ease-in-out infinite;
+    }
+    .hero-avatar-ring {
+      position:absolute; inset:-8px; border-radius:50%;
+      border:3px dashed var(--accent); animation:spin-slow 12s linear infinite;
+    }
+    .hero-card-name { font-family:'Outfit',sans-serif; font-weight:900; font-size:24px; text-align:center; text-shadow:1px 1px 0 var(--purple),2px 2px 0 var(--accent); margin-bottom:4px; }
+    .hero-card-sub  { text-align:center; font-size:13px; color:var(--cyan); font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:20px; }
+    .hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .hero-stat { background:rgba(13,13,26,.6); border-radius:14px; padding:10px; text-align:center; }
+    .hero-stat-num { font-family:'Outfit',sans-serif; font-weight:900; font-size:24px; line-height:1; }
+    .hero-stat-label { font-size:11px; color:rgba(255,255,255,.6); margin-top:3px; }
+
+    /* ── TICKER ─────────────────────────────────── */
+    .ticker { position:relative; z-index:10; background:var(--accent); border-top:4px solid var(--yellow); border-bottom:4px solid var(--yellow); padding:14px 0; overflow:hidden; }
+    .ticker-inner { display:flex; white-space:nowrap; animation:marquee 18s linear infinite; }
+    .ticker-item  { font-family:'Outfit',sans-serif; font-weight:900; font-size:15px; letter-spacing:.15em; text-transform:uppercase; color:var(--bg); padding:0 28px; }
+    .ticker-sep   { color:var(--yellow); }
+
+    /* ── EDUCATION ──────────────────────────────── */
+    #education::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background-image:repeating-linear-gradient(-45deg,transparent,transparent 14px,rgba(0,245,212,.05) 14px,rgba(0,245,212,.05) 28px); }
+    .edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+    .edu-card { background:rgba(45,27,78,.75); backdrop-filter:blur(8px); border:4px solid var(--cyan); border-radius:24px; padding:36px; position:relative; transition:all .3s ease-out; box-shadow:8px 8px 0 var(--accent),16px 16px 0 var(--yellow); }
+    .edu-card:nth-child(2) { border-color:var(--yellow); box-shadow:8px 8px 0 var(--purple),16px 16px 0 var(--cyan); transform:translateY(16px); }
+    .edu-card:hover { transform:scale(1.02) rotate(-1deg); }
+    .edu-card:nth-child(2):hover { transform:scale(1.02) rotate(1deg) translateY(16px); }
+    .edu-school-emoji { font-size:46px; margin-bottom:12px; display:block; animation:bounce-subtle 3s ease-in-out infinite; }
+    .edu-period { display:inline-block; background:var(--yellow); color:var(--bg); font-weight:900; font-size:12px; letter-spacing:.15em; text-transform:uppercase; padding:4px 14px; border-radius:9999px; margin-bottom:12px; }
+    .edu-school { font-family:'Outfit',sans-serif; font-weight:900; font-size:26px; text-shadow:1px 1px 0 var(--purple),2px 2px 0 var(--accent); margin-bottom:8px; }
+    .edu-major  { font-size:15px; font-weight:700; margin-bottom:14px; }
+    .edu-desc   { font-size:15px; color:rgba(255,255,255,.75); line-height:1.7; }
+
+    /* ── EXPERIENCE ─────────────────────────────── */
+    #experience::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background-image:conic-gradient(from 90deg at 1px 1px,transparent 90deg,rgba(255,107,53,.05) 0); background-size:44px 44px; }
+    .exp-bg-text { position:absolute; font-family:'Outfit',sans-serif; font-weight:900; font-size:clamp(100px,16vw,200px); color:rgba(123,47,255,.06); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap; z-index:0; }
+    .exp-list { display:flex; flex-direction:column; gap:28px; position:relative; z-index:2; }
+    .exp-card { background:rgba(45,27,78,.7); backdrop-filter:blur(8px); border-radius:24px; padding:32px 36px; display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:start; transition:all .3s ease-out; }
+    .exp-card:nth-child(1) { border:4px solid var(--accent); box-shadow:8px 8px 0 var(--yellow),16px 16px 0 var(--cyan); }
+    .exp-card:nth-child(2) { border:4px dashed var(--cyan); box-shadow:8px 8px 0 var(--orange),16px 16px 0 var(--purple); transform:translateY(8px); }
+    .exp-card:nth-child(3) { border:4px solid var(--yellow); box-shadow:8px 8px 0 var(--accent),16px 16px 0 var(--purple); transform:translateY(-8px); }
+    .exp-card:hover { transform:scale(1.015) rotate(-.5deg); }
+    .exp-card:nth-child(2):hover { transform:scale(1.015) rotate(.5deg) translateY(8px); }
+    .exp-card:nth-child(3):hover { transform:scale(1.015) rotate(-.5deg) translateY(-8px); }
+    .exp-logo { width:68px; height:68px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:34px; flex-shrink:0; border:3px solid; }
+    .exp-card:nth-child(1) .exp-logo { background:rgba(255,58,242,.15); border-color:var(--accent); }
+    .exp-card:nth-child(2) .exp-logo { background:rgba(0,245,212,.15); border-color:var(--cyan); }
+    .exp-card:nth-child(3) .exp-logo { background:rgba(255,230,0,.15); border-color:var(--yellow); }
+    .exp-header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .exp-title  { font-family:'Outfit',sans-serif; font-weight:900; font-size:22px; text-shadow:1px 1px 0 var(--purple),2px 2px 0 var(--accent); }
+    .exp-period { font-size:13px; font-weight:700; letter-spacing:.1em; padding:4px 14px; border-radius:9999px; flex-shrink:0; }
+    .exp-card:nth-child(1) .exp-period { background:var(--accent); color:var(--bg); }
+    .exp-card:nth-child(2) .exp-period { background:var(--cyan); color:var(--bg); }
+    .exp-card:nth-child(3) .exp-period { background:var(--yellow); color:var(--bg); }
+    .exp-company { font-size:15px; font-weight:700; margin-bottom:12px; }
+    .exp-card:nth-child(1) .exp-company { color:var(--accent); }
+    .exp-card:nth-child(2) .exp-company { color:var(--cyan); }
+    .exp-card:nth-child(3) .exp-company { color:var(--yellow); }
+    .exp-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .exp-tag  { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 12px; border-radius:9999px; border:2px solid; }
+    .exp-card:nth-child(1) .exp-tag { border-color:var(--yellow); color:var(--yellow); }
+    .exp-card:nth-child(2) .exp-tag { border-color:var(--orange); color:var(--orange); }
+    .exp-card:nth-child(3) .exp-tag { border-color:var(--purple); color:var(--purple); }
+    .exp-desc { font-size:15px; color:rgba(255,255,255,.78); line-height:1.75; }
+    .exp-desc li { margin-bottom:6px; padding-left:4px; }
+    .exp-desc li::marker { content:'▶  '; font-size:10px; color:var(--accent); }
+
+    /* ── PROJECTS ───────────────────────────────── */
+    #projects { position:relative; }
+    #projects::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background-image:radial-gradient(circle,rgba(255,107,53,.07) 1.5px,transparent 1.5px); background-size:30px 30px; }
+    .proj-bg-text { position:absolute; font-family:'Outfit',sans-serif; font-weight:900; font-size:clamp(90px,14vw,180px); color:rgba(0,245,212,.05); top:40%; right:-2%; pointer-events:none; white-space:nowrap; z-index:0; }
+
+    /* company tabs */
+    .proj-tabs { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px; position:relative; z-index:2; }
+    .proj-tab  { padding:10px 24px; border-radius:9999px; font-family:'Outfit',sans-serif; font-weight:900; font-size:14px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; border:3px solid; transition:all .3s; }
+    .proj-tab[data-company="kuaishou"] { border-color:var(--accent); color:var(--accent); }
+    .proj-tab[data-company="kuaishou"].active { background:var(--accent); color:var(--bg); box-shadow:4px 4px 0 var(--yellow); }
+    .proj-tab[data-company="xiaohongshu"] { border-color:var(--cyan); color:var(--cyan); }
+    .proj-tab[data-company="xiaohongshu"].active { background:var(--cyan); color:var(--bg); box-shadow:4px 4px 0 var(--orange); }
+    .proj-tab[data-company="xiaoji"] { border-color:var(--yellow); color:var(--yellow); }
+    .proj-tab[data-company="xiaoji"].active { background:var(--yellow); color:var(--bg); box-shadow:4px 4px 0 var(--purple); }
+
+    /* project panels */
+    .proj-panel { display:none; position:relative; z-index:2; }
+    .proj-panel.active { display:block; }
+    .proj-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .proj-card {
+      background:rgba(45,27,78,.75); backdrop-filter:blur(8px); border-radius:22px;
+      padding:30px; transition:all .3s ease-out; cursor:default;
+      position:relative; overflow:hidden;
+    }
+    .proj-card::before { content:''; position:absolute; inset:0; border-radius:22px; background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px); background-size:16px 16px; pointer-events:none; }
+
+    /* kuaishou cards */
+    .kuaishou .proj-card:nth-child(1) { border:4px solid var(--accent); box-shadow:6px 6px 0 var(--yellow),12px 12px 0 var(--cyan); }
+    .kuaishou .proj-card:nth-child(2) { border:4px dashed var(--yellow); box-shadow:6px 6px 0 var(--accent),12px 12px 0 var(--purple); transform:translateY(12px); }
+    .kuaishou .proj-card:nth-child(3) { border:4px solid var(--purple); box-shadow:6px 6px 0 var(--cyan),12px 12px 0 var(--orange); }
+    /* xiaohongshu cards */
+    .xiaohongshu .proj-card:nth-child(1) { border:4px solid var(--cyan); box-shadow:6px 6px 0 var(--orange),12px 12px 0 var(--purple); }
+    .xiaohongshu .proj-card:nth-child(2) { border:4px dashed var(--orange); box-shadow:6px 6px 0 var(--cyan),12px 12px 0 var(--yellow); transform:translateY(12px); }
+    /* xiaoji cards */
+    .xiaoji .proj-card:nth-child(1) { border:4px solid var(--yellow); box-shadow:6px 6px 0 var(--purple),12px 12px 0 var(--accent); }
+    .xiaoji .proj-card:nth-child(2) { border:4px dashed var(--purple); box-shadow:6px 6px 0 var(--yellow),12px 12px 0 var(--cyan); transform:translateY(12px); }
+    .xiaoji .proj-card:nth-child(3) { border:4px solid var(--orange); box-shadow:6px 6px 0 var(--accent),12px 12px 0 var(--yellow); }
+
+    .proj-card:hover { transform:scale(1.04) rotate(-1.2deg) !important; }
+
+    .proj-num  { font-family:'Outfit',sans-serif; font-weight:900; font-size:44px; line-height:1; opacity:.18; margin-bottom:8px; }
+    .proj-icon { font-size:38px; margin-bottom:12px; display:block; animation:wiggle 2s ease-in-out infinite; }
+    .proj-name { font-family:'Outfit',sans-serif; font-weight:900; font-size:18px; text-transform:uppercase; line-height:1.3; margin-bottom:10px; }
+    .kuaishou .proj-name { text-shadow:1px 1px 0 var(--accent),2px 2px 0 var(--purple); }
+    .xiaohongshu .proj-name { text-shadow:1px 1px 0 var(--cyan),2px 2px 0 var(--orange); }
+    .xiaoji .proj-name { text-shadow:1px 1px 0 var(--yellow),2px 2px 0 var(--purple); }
+    .proj-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+    .proj-tag  { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 10px; border-radius:9999px; border:2px solid; }
+    .kuaishou .proj-tag { border-color:var(--yellow); color:var(--yellow); }
+    .xiaohongshu .proj-tag { border-color:var(--orange); color:var(--orange); }
+    .xiaoji .proj-tag { border-color:var(--purple); color:var(--purple); }
+    .proj-desc { font-size:14px; color:rgba(255,255,255,.72); line-height:1.65; }
+
+    /* ── SKILLS ─────────────────────────────────── */
+    #skills::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background-image:radial-gradient(circle,rgba(255,230,0,.07) 1.5px,transparent 1.5px); background-size:32px 32px; }
+    .skills-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; position:relative; z-index:2; }
+    .skill-card { background:rgba(45,27,78,.7); backdrop-filter:blur(8px); border-radius:24px; padding:30px; transition:all .3s ease-out; }
+    .skill-card:nth-child(1) { border:4px solid var(--yellow); box-shadow:6px 6px 0 var(--accent),12px 12px 0 var(--cyan); }
+    .skill-card:nth-child(2) { border:4px dashed var(--orange); box-shadow:6px 6px 0 var(--purple),12px 12px 0 var(--yellow); transform:translateY(12px); }
+    .skill-card:nth-child(3) { border:4px solid var(--purple); box-shadow:6px 6px 0 var(--cyan),12px 12px 0 var(--orange); }
+    .skill-card:nth-child(4) { border:4px dashed var(--cyan); box-shadow:6px 6px 0 var(--yellow),12px 12px 0 var(--accent); transform:translateY(12px); }
+    .skill-card:hover { transform:scale(1.04) rotate(-1deg); }
+    .skill-card:nth-child(2):hover,.skill-card:nth-child(4):hover { transform:scale(1.04) rotate(1deg) translateY(12px); }
+    .skill-icon { font-size:40px; margin-bottom:12px; display:block; animation:wiggle 2s ease-in-out infinite; }
+    .skill-name { font-family:'Outfit',sans-serif; font-weight:900; font-size:21px; text-transform:uppercase; margin-bottom:8px; }
+    .skill-card:nth-child(1) .skill-name { color:var(--yellow); text-shadow:1px 1px 0 var(--purple),2px 2px 0 var(--yellow); }
+    .skill-card:nth-child(2) .skill-name { color:var(--orange); text-shadow:1px 1px 0 var(--orange),2px 2px 0 var(--yellow); }
+    .skill-card:nth-child(3) .skill-name { color:var(--purple); text-shadow:1px 1px 0 var(--cyan),2px 2px 0 var(--purple); }
+    .skill-card:nth-child(4) .skill-name { color:var(--cyan); text-shadow:1px 1px 0 var(--accent),2px 2px 0 var(--cyan); }
+    .skill-desc { font-size:15px; color:rgba(255,255,255,.72); line-height:1.65; }
+
+    /* ── AWARDS ─────────────────────────────────── */
+    #awards::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background-image:repeating-linear-gradient(60deg,transparent,transparent 18px,rgba(255,58,242,.04) 18px,rgba(255,58,242,.04) 36px); }
+    .awards-bg-text { position:absolute; font-family:'Outfit',sans-serif; font-weight:900; font-size:clamp(80px,14vw,180px); color:rgba(255,230,0,.05); top:30%; right:-2%; pointer-events:none; white-space:nowrap; z-index:0; }
+    .awards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative; z-index:2; }
+    .award-card { background:rgba(45,27,78,.7); backdrop-filter:blur(8px); border-radius:20px; padding:26px; transition:all .3s ease-out; }
+    .award-card:nth-child(3n+1) { border:4px solid var(--accent); box-shadow:6px 6px 0 var(--yellow); }
+    .award-card:nth-child(3n+2) { border:4px dashed var(--cyan); box-shadow:6px 6px 0 var(--orange); transform:translateY(10px); }
+    .award-card:nth-child(3n)   { border:4px solid var(--yellow); box-shadow:6px 6px 0 var(--purple); }
+    .award-card:hover { transform:scale(1.05) rotate(1.5deg); }
+    .award-card:nth-child(3n+2):hover { transform:scale(1.05) rotate(-1.5deg) translateY(10px); }
+    .award-emoji { font-size:34px; margin-bottom:10px; display:block; animation:bounce-subtle 2.5s ease-in-out infinite; }
+    .award-title { font-family:'Outfit',sans-serif; font-weight:900; font-size:15px; text-transform:uppercase; line-height:1.3; margin-bottom:6px; }
+    .award-card:nth-child(3n+1) .award-title { color:var(--accent); }
+    .award-card:nth-child(3n+2) .award-title { color:var(--cyan); }
+    .award-card:nth-child(3n)   .award-title { color:var(--yellow); }
+    .award-year { font-size:12px; font-weight:700; color:rgba(255,255,255,.5); letter-spacing:.1em; }
+
+    /* ── CONTACT ────────────────────────────────── */
+    #contact::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at 10% 80%,rgba(255,58,242,.15) 0%,transparent 50%),radial-gradient(ellipse at 90% 20%,rgba(0,245,212,.15) 0%,transparent 50%); }
+    .contact-inner { text-align:center; max-width:800px; margin:0 auto; position:relative; z-index:2; }
+    .contact-bigtext { font-family:'Outfit',sans-serif; font-weight:900; font-size:clamp(48px,8vw,88px); text-transform:uppercase; line-height:1.0; text-shadow:4px 4px 0 var(--purple),8px 8px 0 var(--accent),12px 12px 0 var(--cyan); margin-bottom:24px; }
+    .contact-sub { font-size:19px; color:rgba(255,255,255,.78); line-height:1.7; margin-bottom:48px; }
+    .contact-cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-bottom:48px; }
+    .contact-card { background:rgba(45,27,78,.8); border-radius:20px; padding:22px 30px; display:flex; align-items:center; gap:14px; transition:all .3s ease-out; text-decoration:none; color:var(--fg); min-width:200px; }
+    .contact-card:nth-child(1) { border:4px solid var(--accent); box-shadow:6px 6px 0 var(--yellow); }
+    .contact-card:nth-child(2) { border:4px dashed var(--cyan); box-shadow:6px 6px 0 var(--purple); }
+    .contact-card:nth-child(3) { border:4px solid var(--yellow); box-shadow:6px 6px 0 var(--orange); }
+    .contact-card:hover { transform:scale(1.06) rotate(-1.5deg); }
+    .contact-icon { font-size:28px; flex-shrink:0; }
+    .contact-info-label { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+    .contact-info-val   { font-weight:700; font-size:15px; margin-top:2px; word-break:break-all; }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer { position:relative; z-index:10; border-top:4px solid var(--accent); padding:28px 32px; text-align:center; font-size:14px; color:rgba(255,255,255,.4); }
+    footer span { color:var(--accent); font-weight:700; }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media(max-width:1024px) {
+      .proj-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; gap:48px; }
+      .hero-right { order:-1; }
+      .hero-card { max-width:360px; }
+      .edu-grid { grid-template-columns:1fr; }
+      .edu-card:nth-child(2) { transform:none; }
+      .exp-card { grid-template-columns:1fr; gap:14px; }
+      .exp-card:nth-child(n) { transform:none; }
+      .proj-grid { grid-template-columns:1fr 1fr; }
+      .skills-grid { grid-template-columns:1fr; }
+      .skill-card:nth-child(n) { transform:none; }
+      .awards-grid { grid-template-columns:1fr 1fr; }
+      .award-card:nth-child(n) { transform:none; }
+      .nav-links { display:none; }
+    }
+    @media(max-width:600px) {
+      .container { padding:0 18px; }
+      .section-wrap { padding:60px 0; }
+      .proj-grid { grid-template-columns:1fr; }
+      .awards-grid { grid-template-columns:1fr; }
+      .contact-cards { flex-direction:column; align-items:center; }
+      .hero-btns { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo grad-text">Ines · 李雯俐</div>
+  <ul class="nav-links">
+    <li><a href="#education">教育</a></li>
+    <li><a href="#experience">经历</a></li>
+    <li><a href="#sideprojects">开发</a></li>
+    <li><a href="#projects">项目</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">联系我</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero" class="section-wrap" style="padding-top:80px;">
+  <div class="container">
+    <span class="deco" style="top:12%;left:3%;font-size:30px;" aria-hidden="true">✨</span>
+    <span class="deco rev" style="top:18%;right:5%;font-size:42px;" aria-hidden="true">🚀</span>
+    <span class="deco wig" style="bottom:18%;left:7%;font-size:26px;" aria-hidden="true">💫</span>
+    <span class="deco" style="bottom:22%;right:3%;font-size:34px;" aria-hidden="true">⚡</span>
+    <span class="deco rev" style="top:55%;left:2%;font-size:22px;" aria-hidden="true">🎯</span>
+    <div class="hero-bg-text" aria-hidden="true">INES</div>
+
+    <div class="hero-inner">
+      <!-- LEFT -->
+      <div>
+        <h1 class="hero-name">李雯俐</h1>
+        <div class="hero-roles">
+          <span class="hero-role-tag" style="background:rgba(255,58,242,.2);border:2px solid var(--accent);color:var(--accent);">商业分析</span>
+          <span class="hero-role-tag" style="background:rgba(0,245,212,.2);border:2px solid var(--cyan);color:var(--cyan);">策略运营</span>
+          <span class="hero-role-tag" style="background:rgba(255,230,0,.2);border:2px solid var(--yellow);color:var(--yellow);">市场营销</span>
+          <span class="hero-role-tag" style="background:rgba(123,47,255,.2);border:2px solid var(--purple);color:var(--purple);">内容创作</span>
+        </div>
+        <p class="hero-slogan">用数据洞察策略，以创意驱动增长。</p>
+        <p class="hero-slogan2">妹妹你大胆地往前走！✨</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">查看项目</a>
+          <a href="#contact" class="btn-outline">联系我</a>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-avatar-wrap">
+            <img src="avatar.jpg" alt="李雯俐 Ines 头像" class="hero-avatar"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;width:130px;height:130px;border-radius:50%;border:5px solid var(--yellow);background:linear-gradient(135deg,var(--accent),var(--purple));align-items:center;justify-content:center;font-size:52px;box-shadow:0 0 30px rgba(255,58,242,.6);animation:bounce-subtle 3s ease-in-out infinite;">🌟</div>
+            <div class="hero-avatar-ring" aria-hidden="true"></div>
+          </div>
+          <div class="hero-card-name">李雯俐 · Ines</div>
+          <div class="hero-card-sub">Marketing &amp; Strategy</div>
+          <div class="hero-stats">
+            <div class="hero-stat" style="border:2px solid var(--accent);">
+              <div class="hero-stat-num" style="color:var(--accent);">2×</div>
+              <div class="hero-stat-label">国家奖学金</div>
+            </div>
+            <div class="hero-stat" style="border:2px solid var(--cyan);">
+              <div class="hero-stat-num" style="color:var(--cyan);">3+</div>
+              <div class="hero-stat-label">实习经历</div>
+            </div>
+            <div class="hero-stat" style="border:2px solid var(--yellow);">
+              <div class="hero-stat-num" style="color:var(--yellow);">8</div>
+              <div class="hero-stat-label">项目成果</div>
+            </div>
+            <div class="hero-stat" style="border:2px solid var(--purple);">
+              <div class="hero-stat-num" style="color:var(--purple);">10+</div>
+              <div class="hero-stat-label">荣誉奖项</div>
+            </div>
+          </div>
+        </div>
+        <span class="deco wig" style="top:-18px;right:-18px;font-size:36px;" aria-hidden="true">🏆</span>
+        <span class="deco rev" style="bottom:-8px;left:-22px;font-size:28px;" aria-hidden="true">📊</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">商业分析 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">策略运营 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">市场营销 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">数据驱动 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">快手 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">小红书 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">小鸡叫叫 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">武汉大学 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">香港大学 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">国家奖学金 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">商业分析 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">策略运营 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">市场营销 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">数据驱动 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">快手 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">小红书 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">小鸡叫叫 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">武汉大学 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">香港大学 <span class="ticker-sep">★</span></span>
+    <span class="ticker-item">国家奖学金 <span class="ticker-sep">★</span></span>
+  </div>
+</div>
+
+<!-- ══════════ EDUCATION ══════════ -->
+<section id="education" class="section-wrap">
+  <div class="container">
+    <span class="deco" style="top:5%;right:4%;font-size:38px;" aria-hidden="true">🎓</span>
+    <span class="deco rev" style="bottom:8%;left:2%;font-size:26px;" aria-hidden="true">📚</span>
+    <div class="section-tag" style="border-color:var(--cyan);color:var(--cyan);">Education</div>
+    <h2 class="section-title" style="text-shadow:2px 2px 0 var(--cyan),4px 4px 0 var(--accent),6px 6px 0 var(--yellow);">教育背景</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-school-emoji" aria-hidden="true">🏛️</span>
+        <span class="edu-period">2022.09 — 2026.06</span>
+        <div class="edu-school">武汉大学</div>
+        <div class="edu-major" style="color:var(--cyan);">戏剧影视文学 × 国际经济与贸易（双学位）</div>
+        <div class="edu-desc">跨学科双学位培养，融合人文叙事与商业逻辑。<br/>连续三年荣获武汉大学三好学生称号，<br/>连续两届荣获国家奖学金（2023-2024、2024-2025）。</div>
+        <div style="margin-top:20px;border-top:2px dashed rgba(0,245,212,.3);padding-top:16px;">
+          <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;">荣誉奖项</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span>🥇</span><span><b style="color:var(--yellow);">国家奖学金</b> · 2023-2024 &amp; 2024-2025 连续两届</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span>🎤</span><span><b style="color:var(--accent);">清华社英语竞赛特等奖</b> · 2023</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span>🎬</span><span><b style="color:var(--purple);">"视听长江"微短剧剧本大赛二等奖</b> · 2024</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span>🏅</span><span><b style="color:var(--orange);">武汉大学实践风采大赛一等奖</b> · 2024</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:14px;"><span>⭐</span><span><b style="color:var(--cyan);">武汉大学三好学生</b> · 连续三届 2022-2025</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-school-emoji" aria-hidden="true">🇭🇰</span>
+        <span class="edu-period" style="background:var(--yellow);">2026.08 — 2027.06</span>
+        <div class="edu-school">香港大学</div>
+        <div class="edu-major" style="color:var(--yellow);">经管学院 · Marketing（研究生）</div>
+        <div class="edu-desc">即将入读港大经管院 Marketing 项目，<br/>聚焦消费者行为、品牌策略与数字营销。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section id="experience" class="section-wrap">
+  <div class="container">
+    <div class="exp-bg-text" aria-hidden="true">WORK</div>
+    <span class="deco wig" style="top:6%;left:2%;font-size:34px;" aria-hidden="true">💼</span>
+    <span class="deco rev" style="bottom:6%;right:3%;font-size:28px;" aria-hidden="true">📈</span>
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">实习经历</h2>
+    <div class="exp-list">
+      <!-- 快手 -->
+      <div class="exp-card">
+        <div class="exp-logo" aria-hidden="true">⚡</div>
+        <div>
+          <div class="exp-header">
+            <div class="exp-title">快手科技</div>
+            <span class="exp-period">2026.02 — 2026.06</span>
+          </div>
+          <div class="exp-company">商业分析师 · 客户政策策略中心 · 效果广告政策策略组</div>
+          <div class="exp-tags">
+            <span class="exp-tag">效果广告</span>
+            <span class="exp-tag">政策审核</span>
+            <span class="exp-tag">行业分析</span>
+            <span class="exp-tag">ROI评估</span>
+          </div>
+          <ul class="exp-desc">
+            <li>负责对接内循环多个行业，审核行业政策申请，建立有边界的政策评估标准，防止"hack政策"行为</li>
+            <li>开展行业数据扫描：分析大盘消耗结构、头腰尾客户分层、历史政策参与敏感度</li>
+            <li>参与跨组织政策互斥机制搭建，协调行业政策与大促政策重叠冲突</li>
+            <li>主导商管政策 AI 审核机器人设计，提升政策评估效率</li>
+          </ul>
+        </div>
+      </div>
+      <!-- 小红书 -->
+      <div class="exp-card">
+        <div class="exp-logo" aria-hidden="true">📕</div>
+        <div>
+          <div class="exp-header">
+            <div class="exp-title">小红书</div>
+            <span class="exp-period">2025.11 — 2026.02</span>
+          </div>
+          <div class="exp-company">销售策略运营</div>
+          <div class="exp-tags">
+            <span class="exp-tag">销售策略</span>
+            <span class="exp-tag">运营分析</span>
+            <span class="exp-tag">线索分配</span>
+          </div>
+          <ul class="exp-desc">
+            <li>搭建销售线索分配模型，优化线索流转机制，提升线索转化效率</li>
+            <li>为销售团队提供业务咨询支持，整合数据洞察输出策略建议</li>
+            <li>跨部门协作推进策略落地，对接销售、产品及数据团队</li>
+          </ul>
+        </div>
+      </div>
+      <!-- 小鸡叫叫 -->
+      <div class="exp-card">
+        <div class="exp-logo" aria-hidden="true">🐣</div>
+        <div>
+          <div class="exp-header">
+            <div class="exp-title">小鸡叫叫</div>
+            <span class="exp-period">2025.05 — 2025.07</span>
+          </div>
+          <div class="exp-company">品牌商务实习生</div>
+          <div class="exp-tags">
+            <span class="exp-tag">品牌推广</span>
+            <span class="exp-tag">商务合作</span>
+            <span class="exp-tag">IP授权</span>
+          </div>
+          <ul class="exp-desc">
+            <li>主导首位明星代言人合作项目全流程推进</li>
+            <li>参与奥飞IP授权合作谈判与落地执行</li>
+            <li>推进中国移动权益商城渠道合作，拓展品牌分发渠道</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section id="projects" class="section-wrap">
+  <div class="container">
+    <div class="proj-bg-text" aria-hidden="true">PROJECTS</div>
+    <span class="deco wig" style="top:4%;right:5%;font-size:40px;" aria-hidden="true">🔥</span>
+    <span class="deco rev" style="bottom:5%;left:3%;font-size:32px;" aria-hidden="true">💡</span>
+    <div class="section-tag" style="border-color:var(--orange);color:var(--orange);">Projects</div>
+    <h2 class="section-title" style="text-shadow:2px 2px 0 var(--orange),4px 4px 0 var(--yellow),6px 6px 0 var(--accent);">项目作品</h2>
+
+    <!-- Tabs -->
+    <div class="proj-tabs">
+      <button class="proj-tab active" data-company="kuaishou" onclick="switchTab('kuaishou')">⚡ 快手</button>
+      <button class="proj-tab" data-company="xiaohongshu" onclick="switchTab('xiaohongshu')">📕 小红书</button>
+      <button class="proj-tab" data-company="xiaoji" onclick="switchTab('xiaoji')">🐣 小鸡叫叫</button>
+    </div>
+
+    <!-- 快手 -->
+    <div class="proj-panel active kuaishou" id="panel-kuaishou">
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--accent);">01</div>
+          <span class="proj-icon" aria-hidden="true">📊</span>
+          <div class="proj-name">38大促行业<br/>注资效果复盘</div>
+          <div class="proj-tags">
+            <span class="proj-tag">大促分析</span>
+            <span class="proj-tag">ROI</span>
+            <span class="proj-tag">行业洞察</span>
+          </div>
+          <div class="proj-desc">针对38大促活动各行业注资效果进行系统性复盘，分析大盘消耗、返点率与ROI趋势，输出行业差异化洞察与策略优化建议。</div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--yellow);">02</div>
+          <span class="proj-icon" aria-hidden="true">🔀</span>
+          <div class="proj-name">政策互斥<br/>机制搭建</div>
+          <div class="proj-tags">
+            <span class="proj-tag">政策设计</span>
+            <span class="proj-tag">跨组织</span>
+            <span class="proj-tag">SOP</span>
+          </div>
+          <div class="proj-desc">梳理行业政策与大促政策的重叠冲突场景，设计跨组织政策互斥判断机制与注资SOP，保障政策公平性与预算有效利用。</div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--purple);">03</div>
+          <span class="proj-icon" aria-hidden="true">🤖</span>
+          <div class="proj-name">商管政策<br/>AI审核机器人</div>
+          <div class="proj-tags">
+            <span class="proj-tag">AI工具</span>
+            <span class="proj-tag">自动化</span>
+            <span class="proj-tag">效率提升</span>
+          </div>
+          <div class="proj-desc">主导设计商管政策AI审核机器人，将政策评估标准结构化，自动化初步审核流程，显著提升政策评估效率与一致性。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小红书 -->
+    <div class="proj-panel xiaohongshu" id="panel-xiaohongshu">
+      <div class="proj-grid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--cyan);">01</div>
+          <span class="proj-icon" aria-hidden="true">📐</span>
+          <div class="proj-name">销售线索<br/>分配模型</div>
+          <div class="proj-tags">
+            <span class="proj-tag">线索管理</span>
+            <span class="proj-tag">数据建模</span>
+            <span class="proj-tag">转化优化</span>
+          </div>
+          <div class="proj-desc">搭建销售线索智能分配模型，综合线索质量评分、销售匹配度、历史转化率等多维度指标，优化线索流转机制，提升整体转化效率。</div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--orange);">02</div>
+          <span class="proj-icon" aria-hidden="true">🎯</span>
+          <div class="proj-name">销售团队<br/>业务咨询支持</div>
+          <div class="proj-tags">
+            <span class="proj-tag">销售赋能</span>
+            <span class="proj-tag">策略输出</span>
+            <span class="proj-tag">数据分析</span>
+          </div>
+          <div class="proj-desc">为销售团队提供一线业务咨询支持，整合平台数据洞察，输出针对性策略建议，协助销售解决客户投放痛点，提升客户满意度。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小鸡叫叫 -->
+    <div class="proj-panel xiaoji" id="panel-xiaoji">
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--yellow);">01</div>
+          <span class="proj-icon" aria-hidden="true">🌟</span>
+          <div class="proj-name">首位明星<br/>代言人合作</div>
+          <div class="proj-tags">
+            <span class="proj-tag">明星代言</span>
+            <span class="proj-tag">品牌传播</span>
+            <span class="proj-tag">合同谈判</span>
+          </div>
+          <div class="proj-desc">主导品牌首位明星代言人合作项目全流程，涵盖合作洽谈、合同推进、物料配合及传播落地，成功打造品牌代言人营销节点。</div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--purple);">02</div>
+          <span class="proj-icon" aria-hidden="true">🎨</span>
+          <div class="proj-name">奥飞IP<br/>授权合作</div>
+          <div class="proj-tags">
+            <span class="proj-tag">IP授权</span>
+            <span class="proj-tag">商务谈判</span>
+            <span class="proj-tag">联名策划</span>
+          </div>
+          <div class="proj-desc">参与奥飞IP授权合作项目，协助商务谈判与协议推进，结合IP特性策划联名合作方案，拓展品牌影响力与用户触达。</div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-num" style="color:var(--orange);">03</div>
+          <span class="proj-icon" aria-hidden="true">📱</span>
+          <div class="proj-name">中国移动<br/>权益商城渠道</div>
+          <div class="proj-tags">
+            <span class="proj-tag">渠道合作</span>
+            <span class="proj-tag">权益运营</span>
+            <span class="proj-tag">分发拓展</span>
+          </div>
+          <div class="proj-desc">推进与中国移动权益商城的渠道合作，整合双方资源，搭建品牌在移动端权益平台的分发链路，提升品牌用户覆盖规模。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section id="skills" class="section-wrap">
+  <div class="container">
+    <span class="deco" style="top:8%;right:5%;font-size:36px;" aria-hidden="true">🛠️</span>
+    <span class="deco wig" style="bottom:10%;left:3%;font-size:30px;" aria-hidden="true">💡</span>
+    <div class="section-tag" style="border-color:var(--orange);color:var(--orange);">Skills</div>
+    <h2 class="section-title" style="text-shadow:2px 2px 0 var(--orange),4px 4px 0 var(--purple),6px 6px 0 var(--yellow);">专业技能</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon" aria-hidden="true">🗂️</span>
+        <div class="skill-name">Draw.io</div>
+        <div class="skill-desc">流程图与系统架构图绘制，擅长将复杂业务逻辑可视化，梳理政策流程与组织架构关系。</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon" aria-hidden="true">📊</span>
+        <div class="skill-name">Excel</div>
+        <div class="skill-desc">数据处理与分析，熟练使用透视表、VLOOKUP、复杂公式，完成行业消耗与政策效果分析。</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon" aria-hidden="true">🗄️</span>
+        <div class="skill-name">SQL</div>
+        <div class="skill-desc">数据查询与分析，能够编写复杂查询语句进行多维度数据提取，支持业务决策分析。</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon" aria-hidden="true">🤖</span>
+        <div class="skill-name">AI Coding</div>
+        <div class="skill-desc">熟练运用 AI 辅助编程工具，快速完成数据分析脚本、自动化报告及可视化图表开发。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SIDE PROJECTS ══════════ -->
+<section id="sideprojects" class="section-wrap">
+  <div class="container">
+    <span class="deco wig" style="top:6%;right:5%;font-size:36px;" aria-hidden="true">⚙️</span>
+    <span class="deco rev" style="bottom:8%;left:3%;font-size:28px;" aria-hidden="true">🧩</span>
+    <div class="section-tag" style="border-color:var(--purple);color:var(--purple);">Side Projects</div>
+    <h2 class="section-title" style="text-shadow:2px 2px 0 var(--purple),4px 4px 0 var(--cyan),6px 6px 0 var(--yellow);">独立开发</h2>
+
+    <!-- KS Tab Grouper 大卡片 -->
+    <div style="background:rgba(45,27,78,.82);backdrop-filter:blur(8px);border:4px solid var(--purple);border-radius:28px;padding:40px;box-shadow:8px 8px 0 var(--cyan),16px 16px 0 var(--yellow),0 0 40px rgba(123,47,255,.3);position:relative;overflow:hidden;z-index:2;margin-bottom:28px;">
+      <div style="position:absolute;inset:0;border-radius:24px;background-image:radial-gradient(circle,rgba(123,47,255,.08) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;position:relative;z-index:1;">
+        <!-- 左：信息 -->
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;">
+            <div style="width:68px;height:68px;border-radius:18px;background:linear-gradient(135deg,var(--purple),var(--cyan));border:3px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0;animation:bounce-subtle 3s ease-in-out infinite;">🔌</div>
+            <div>
+              <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:24px;text-shadow:1px 1px 0 var(--purple),2px 2px 0 var(--cyan);line-height:1.2;">KS Tab Grouper</div>
+              <div style="font-size:13px;color:var(--purple);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:5px;">AI 智能标签分组 Chrome 插件</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--purple);color:var(--purple);">Chrome 插件</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--cyan);color:var(--cyan);">Vibe Coding</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--yellow);color:var(--yellow);">AI 驱动</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--orange);color:var(--orange);">独立开发</span>
+          </div>
+          <div style="font-size:16px;color:rgba(255,255,255,.82);line-height:1.8;margin-bottom:20px;">
+            运用 AI Vibe Coding 独立开发的 Chrome 浏览器插件。支持 <b style="color:var(--cyan);">AI 智能分组</b>与<b style="color:var(--yellow);">本地规则分组</b>两种模式，对接通义千问等大模型 API，自动识别并归类标签页，大幅提升多任务浏览效率。
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.7);">
+              <span style="color:var(--accent);font-size:16px;">▶</span> AI 自动识别项目归属，智能分组标签页
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.7);">
+              <span style="color:var(--cyan);font-size:16px;">▶</span> 支持拖拽调整分组，自定义分组规则
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.7);">
+              <span style="color:var(--yellow);font-size:16px;">▶</span> 对接通义千问（阿里云）等主流 AI 接口
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.7);">
+              <span style="color:var(--orange);font-size:16px;">▶</span> API Key 本地存储，不上传任何服务器
+            </div>
+          </div>
+          <div style="margin-top:22px;padding-top:16px;border-top:2px dashed rgba(123,47,255,.4);display:flex;align-items:center;gap:8px;">
+            <span style="font-size:18px;" aria-hidden="true">✨</span>
+            <span style="font-size:13px;font-weight:700;color:rgba(255,255,255,.45);">Vibe Coding · 个人独立项目 · 全程 AI 辅助开发</span>
+          </div>
+        </div>
+
+        <!-- 右：截图 -->
+        <div style="position:relative;">
+          <div style="border:4px solid var(--yellow);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--accent),0 0 30px rgba(123,47,255,.4);transform:rotate(1.5deg);transition:transform .3s;">
+            <img src="kstab.png" alt="KS Tab Grouper 插件截图"
+                 style="width:100%;display:block;"
+                 onerror="this.parentElement.innerHTML='<div style=\'padding:60px 20px;text-align:center;background:rgba(13,13,26,.6);\'><div style=\'font-size:48px;margin-bottom:12px;\'>🔌</div><div style=\'font-size:14px;color:rgba(255,255,255,.4);\'>截图加载中…<br/>请将 kstab.png 放入项目文件夹</div></div>'" />
+          </div>
+          <span style="position:absolute;top:-14px;right:-14px;font-size:30px;animation:wiggle 1.5s ease-in-out infinite;" aria-hidden="true">⚡</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大师说 卡片 -->
+    <div style="background:rgba(45,27,78,.82);backdrop-filter:blur(8px);border:4px solid var(--yellow);border-radius:28px;padding:40px;box-shadow:8px 8px 0 var(--orange),16px 16px 0 var(--purple),0 0 40px rgba(240,192,32,.15);position:relative;overflow:hidden;z-index:2;margin-bottom:28px;">
+      <div style="position:absolute;inset:0;border-radius:24px;background-image:radial-gradient(circle,rgba(240,192,32,.06) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;position:relative;z-index:1;">
+        <!-- 左：信息 -->
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;">
+            <div style="width:68px;height:68px;border-radius:18px;background:linear-gradient(135deg,#D02020,#1040C0);border:3px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0;animation:bounce-subtle 3s ease-in-out infinite;">🔮</div>
+            <div>
+              <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:24px;text-shadow:1px 1px 0 var(--orange),2px 2px 0 var(--yellow);line-height:1.2;">大师说</div>
+              <div style="font-size:13px;color:var(--yellow);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:5px;">易经 × 生肖 × 星座 × 大张伟语录</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--yellow);color:var(--yellow);">今日运势</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--cyan);color:var(--cyan);">Vibe Coding</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--orange);color:var(--orange);">纯静态网站</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:9999px;border:2px solid var(--accent);color:var(--accent);">独立开发</span>
+          </div>
+          <div style="font-size:16px;color:rgba(255,255,255,.82);line-height:1.8;margin-bottom:24px;">
+            运用 Vibe Coding 独立开发的趣味运势网站，结合<b style="color:var(--yellow);">易经卦象</b>、<b style="color:var(--cyan);">星座</b>、<b style="color:var(--orange);">生肖</b>与<b style="color:var(--accent);">大张伟语录</b>，每日同一选择得出相同结果（种子随机），支持感情 / 事业 / 财运三向占卜。Bauhaus 风格设计，纯前端无后端。
+          </div>
+          <a href="https://stupendous-buttercream-24f7e3.netlify.app/" target="_blank" rel="noopener"
+             style="display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:#121212;font-family:'Outfit',sans-serif;font-weight:900;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:14px 32px;border-radius:12px;border:3px solid rgba(0,0,0,.2);box-shadow:4px 4px 0 rgba(0,0,0,.25);text-decoration:none;transition:transform .2s,box-shadow .2s;"
+             onmouseover="this.style.transform='translate(-2px,-2px)';this.style.boxShadow='6px 6px 0 rgba(0,0,0,.25)'"
+             onmouseout="this.style.transform='';this.style.boxShadow='4px 4px 0 rgba(0,0,0,.25)'">
+            🔮 立即体验大师说
+          </a>
+        </div>
+
+        <!-- 右：截图 -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="border:3px solid var(--yellow);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--orange),0 0 24px rgba(240,192,32,.2);transform:rotate(-1deg);transition:transform .3s;"
+               onmouseover="this.style.transform='rotate(0deg)'" onmouseout="this.style.transform='rotate(-1deg)'">
+            <img src="dashi-preview-1.png" alt="大师说首页截图" style="width:100%;display:block;"
+                 onerror="this.parentElement.style.display='none'" />
+          </div>
+          <div style="border:3px solid var(--cyan);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--purple),0 0 20px rgba(0,245,212,.15);transform:rotate(1deg);transition:transform .3s;"
+               onmouseover="this.style.transform='rotate(0deg)'" onmouseout="this.style.transform='rotate(1deg)'">
+            <img src="dashi-preview-2.png" alt="大师说结果页截图" style="width:100%;display:block;"
+                 onerror="this.parentElement.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coming Soon 小卡 -->
+    <div style="background:rgba(45,27,78,.4);backdrop-filter:blur(8px);border:4px dashed var(--cyan);border-radius:24px;padding:32px;box-shadow:8px 8px 0 var(--orange);display:flex;align-items:center;justify-content:center;gap:20px;z-index:2;position:relative;">
+      <div style="font-size:40px;animation:float 6s ease-in-out infinite;" aria-hidden="true">🚀</div>
+      <div>
+        <div style="font-family:'Outfit',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase;color:var(--cyan);text-shadow:1px 1px 0 var(--purple);margin-bottom:4px;">More Coming Soon</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.45);">持续探索中，下一个项目正在酝酿 ✨</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact" class="section-wrap">
+  <div class="container">
+    <span class="deco wig" style="top:5%;right:6%;font-size:42px;" aria-hidden="true">💬</span>
+    <span class="deco rev" style="bottom:8%;left:4%;font-size:34px;" aria-hidden="true">🔥</span>
+    <div class="contact-inner">
+      <div class="section-tag" style="border-color:var(--accent);color:var(--accent);">Contact</div>
+      <h2 class="contact-bigtext grad-text">让我们<br/>联系吧！</h2>
+      <p class="contact-sub">无论是商业合作、实习机会还是头脑风暴，<br/>欢迎随时联系我 👋</p>
+      <div class="contact-cards">
+        <a href="mailto:2565321766@qq.com" class="contact-card">
+          <span class="contact-icon" aria-hidden="true">📧</span>
+          <div>
+            <div class="contact-info-label">邮箱</div>
+            <div class="contact-info-val">2565321766@qq.com</div>
+          </div>
+        </a>
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">💬</span>
+          <div>
+            <div class="contact-info-label">微信</div>
+            <div class="contact-info-val">18164182906</div>
+          </div>
+        </div>
+        <a href="tel:18164182906" class="contact-card">
+          <span class="contact-icon" aria-hidden="true">📱</span>
+          <div>
+            <div class="contact-info-label">电话</div>
+            <div class="contact-info-val">18164182906</div>
+          </div>
+        </a>
+      </div>
+      <a href="mailto:2565321766@qq.com" class="btn-primary" style="font-size:16px;padding:18px 52px;">发邮件给我 ✉️</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>李雯俐 · Ines Li</span> · 武汉大学 × 香港大学 · 用创意与数据探索世界 ✨</p>
+</footer>
+
+<script>
+  function switchTab(company) {
+    document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.proj-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`.proj-tab[data-company="${company}"]`).classList.add('active');
+    document.getElementById(`panel-${company}`).classList.add('active');
+  }
+</script>
+</body>
+</html>
